@@ -128,6 +128,9 @@ public class HawkUtils {
      */
     public static DefaultRenderersFactory createExoRendererActualValue(Context context) {
         int renderer = getExoRenderer();
+        if (DeviceCapability.get(context).isTV()) {
+            return new NextRenderersFactory(context);
+        }
         switch (renderer) {
             case 1:
                 return new NextRenderersFactory(context);
