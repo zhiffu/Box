@@ -780,12 +780,17 @@ public class HomeActivity extends BaseActivity {
         animatorSet.addListener(new Animator.AnimatorListener() {
             @Override
             public void onAnimationStart(Animator animation) {
-
+                if (!hide) {
+                    topLayout.setVisibility(View.VISIBLE);
+                }
             }
 
             @Override
             public void onAnimationEnd(Animator animation) {
                 topHide = (byte) (hide ? 1 : 0);
+                if (hide) {
+                    topLayout.setVisibility(View.GONE);
+                }
             }
 
             @Override
